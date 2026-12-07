@@ -1121,10 +1121,37 @@ $("msg").addEventListener("keydown", event => {
     $("send").click();
   }
 });
-<!-- Chat BEGIN -->
-            <script>var APNW={s:{"id":"UFhCVg8EClI","src":"https:\/\/s022-067.apntelecom.co"}};
-            (function(d,e,s){if(d.getElementById("apn-w"))return;a=d.createElement(e);m=d.getElementsByTagName(e)[0];a.async=1;a.id="apn-w";a.src=s;m.parentNode.insertBefore(a,m)})
-            (document,"script","https://s022-067.apntelecom.co/chat/js/widget.js?v=d512cd29");</script>
-        <!-- END -->
+
+/* Close the Report Studio script before loading the external chat widget. */
+</script>
+
+<!-- APN Chat Widget -->
+<script>
+  window.APNW = {
+    s: {
+      id: "UFhCVg8EClI",
+      src: "https://s022-067.apntelecom.co"
+    }
+  };
+
+  (function (document, tagName, scriptUrl) {
+    if (document.getElementById("apn-w")) return;
+
+    const script = document.createElement(tagName);
+    const firstScript = document.getElementsByTagName(tagName)[0];
+
+    script.async = true;
+    script.id = "apn-w";
+    script.src = scriptUrl;
+
+    firstScript.parentNode.insertBefore(script, firstScript);
+  })(
+    document,
+    "script",
+    "https://s022-067.apntelecom.co/chat/js/widget.js?v=d512cd29"
+  );
+</script>
+<!-- End APN Chat Widget -->
+
 </body>
 </html>
